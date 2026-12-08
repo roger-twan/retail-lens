@@ -5,7 +5,8 @@ description = "Retail data analysis workspace: offline pipeline, agent services,
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "pyspark==4.3.0",
+    "delta-spark==4.4.1",
+    "pyspark==4.2.0",
 ]
 
 [build-system]

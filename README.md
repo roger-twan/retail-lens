@@ -41,7 +41,8 @@ Rationale and alternatives are in [docs/project-tech-stack.md](docs/project-tech
 retail-lens/
 ├── src/retail_lens/
 │   ├── config.py         # paths and connection settings, read from env vars
-│   ├── data/             # profiling, ingestion, cleaning, aggregation, publishing
+│   ├── spark.py          # SparkSession factory (Delta enabled)
+│   ├── data/             # ODS → DWD → DWS → ADS
 │   ├── storage/          # Delta Lake and PostgreSQL read/write wrappers
 │   ├── api/              # FastAPI service
 │   ├── agent/            # LangGraph state, graph, nodes, prompts
@@ -76,6 +77,7 @@ Environment variables are listed in `.env.example` and read by `src/retail_lens/
 ## Commands
 
 ```bash
+uv run python -m retail_lens.data.ods       # build the ODS table
 uv run python scripts/explore_data.py      # data profiling
 uv run pytest                              # tests
 uv run python -m retail_lens.tools.server  # MCP tool server

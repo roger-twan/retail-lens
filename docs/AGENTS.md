@@ -10,16 +10,16 @@ Working agreements for this repository. They apply to every contributor, includi
 
 ## Documentation conventions
 
-- Section numbers start at 1. `docs/data-dictionary.md` follows this order: data source → scale and dimensions → grain and primary key → field list → time and partitioning → definitions and pitfalls → processing conventions → pending verification → change log.
+- Section numbers start at 1. `docs/data-dictionary.md` follows this order: data source → scale and dimensions → grain and primary key → field list → time and partitioning → definitions and pitfalls → processing conventions → pending verification.
 - Every number in `docs/data-dictionary.md` must be measured. Values not yet measured are written as `_TBD_`, never as guesses.
 - Units and definitions not stated officially are labelled "inferred" together with the evidence; anything unproven stays in "pending verification".
-- Every substantive edit appends a row to the change log (date, change, notes).
-- When an earlier conclusion turns out to be wrong, fix the body and note in the change log "fixed X: old conclusion → new conclusion". Never keep two parallel versions.
+- When an earlier conclusion turns out to be wrong, fix the body in place. Never keep two parallel versions.
 
 ## Data handling conventions
 
 - `data/` holds external inputs only, read-only, do not commit; do not rename or modify content (if a rename is unavoidable, update `config.py`, the README, and scripts together).
 - Processed output goes to `lakehouse/<layer>/<table>`, do not commit.
+- The ODS table is `lakehouse/ods/ods_sales`, partitioned by `dt`; audit columns are `_ingest_time`, `_ingest_batch` (one value per run) and `_source_file`. Never reorder or rename raw columns; append audit columns at the end.
 - Layer responsibilities are fixed: ODS keeps raw values and raw codes; DWD cleans, casts types, expands dimensions, and unifies definitions; DWS builds wide aggregates; ADS serves concrete business metrics.
 - No business judgement in ODS, no aggregation in DWD, no presentation formatting in DWS.
 - Numeric anomalies keep their original value with a flag column; never silently fix them with `clip` or `coalesce`.

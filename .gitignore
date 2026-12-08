@@ -9,12 +9,12 @@ wheels/
 # Virtual environments
 .venv
 
-# Local data and warehouse output (never commit raw data)
-data/
-lakehouse/
-spark-warehouse/
-metastore_db/
-derby.log
+# Local data and warehouse output (never commit raw data) — anchored to repo root
+/data/
+/lakehouse/
+/spark-warehouse/
+/metastore_db/
+/derby.log
 
 # Secrets and local config
 .env

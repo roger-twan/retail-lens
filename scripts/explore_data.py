@@ -17,7 +17,7 @@ def build_spark() -> SparkSession:
         SparkSession.builder
         .appName("Explore Data")
         .master("local[2]")
-        .config("spark.sql.timeZone", "Asia/Shanghai")
+        .config("spark.sql.session.timeZone", "Asia/Shanghai")
         .getOrCreate()
     )
     spark.sparkContext.setLogLevel("ERROR")

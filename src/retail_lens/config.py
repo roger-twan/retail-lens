@@ -1,6 +1,5 @@
-"""项目配置：路径与连接信息集中在此读取，避免分散在脚本里。
-
-所有值都可以用环境变量覆盖，方便后续 Docker Compose 部署。
+"""
+Project configuration: paths and connection information.
 """
 
 import os
