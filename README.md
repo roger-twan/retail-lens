@@ -78,6 +78,7 @@ Environment variables are listed in `.env.example` and read by `src/retail_lens/
 
 ```bash
 uv run python -m retail_lens.data.ods       # build the ODS table
+uv run python -m retail_lens.data.dwd       # build the DWD table
 uv run python scripts/explore_data.py      # data profiling
 uv run pytest                              # tests
 uv run python -m retail_lens.tools.server  # MCP tool server

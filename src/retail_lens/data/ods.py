@@ -80,7 +80,7 @@ def verify_ods(spark: SparkSession, source: DataFrame, target: Path = ODS_PATH) 
 
     print(f"ODS verification successful: rows={ods.rows}, amount={ods.amount}, dt_n={ods.dt_n}, batch_n={ods.batch_n}")
 
-if __name__ == "__main__":
+def main() -> None:
     spark = build_spark("Retail Lens / ODS")
 
     try:
@@ -92,3 +92,6 @@ if __name__ == "__main__":
         print(f"Error occurred: {e}")
     finally:
         spark.stop()
+
+if __name__ == "__main__":
+    main()
